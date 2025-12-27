@@ -8,6 +8,7 @@ import { onAuthStateChanged } from '@firebase/auth';
 import { View } from 'react-native';
 import { ActivityIndicator } from 'react-native-paper';
 import { styles } from '../theme/appStyles';
+import { DetailMessageScreen } from '../screens/DetailMessageScreen';
 
 const Stack = createStackNavigator();
 
@@ -34,7 +35,7 @@ export const StackNavigator = () => {
             {
                 isLoading ? (
                     <View style={styles.containerActivity}>
-                        <ActivityIndicator  size={30}/>
+                        <ActivityIndicator size={30} />
                     </View>
                 )
                     : (
@@ -46,7 +47,10 @@ export const StackNavigator = () => {
                                         <Stack.Screen name='Register' options={{ headerShown: false }} component={RegisterScreen} />
                                     </>
                                     :
-                                    <Stack.Screen name='Home' options={{ headerShown: false }} component={HomeScreen} />
+                                    <>
+                                        <Stack.Screen name='Home' options={{ headerShown: false }} component={HomeScreen} />
+                                        <Stack.Screen name='Detail' options={{ title: "Detalle Mensaje" }} component={DetailMessageScreen} />
+                                    </>
                             }
 
                         </Stack.Navigator>

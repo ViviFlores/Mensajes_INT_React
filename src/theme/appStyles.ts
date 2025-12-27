@@ -65,7 +65,17 @@ export const styles = StyleSheet.create({
         right: 30
     },
     inputMessage: {
-        height: 150, 
-        textAlignVertical: 'top'
+        height: 150,
+    },
+    containerDetail: {
+        flex: 1,
+        padding: 20,
+        backgroundColor: 'white',
+        gap: 20
+    },
+    textMessage: {
+        fontWeight: 'bold',
+        fontSize: 18
+
     }
 })

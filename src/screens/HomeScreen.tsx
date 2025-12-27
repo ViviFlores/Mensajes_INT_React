@@ -3,11 +3,12 @@ import { View } from 'react-native'
 import { Avatar, Button, Divider, FAB, IconButton, Modal, Portal, Text, TextInput } from 'react-native-paper'
 import { styles } from '../theme/appStyles'
 import firebase, { updateProfile } from 'firebase/auth';
-import { auth } from '../configs/firebaseConfig';
+import { auth, dbRealtime } from '../configs/firebaseConfig';
 import { FlatList } from 'react-native-gesture-handler';
 import { Item } from 'react-native-paper/lib/typescript/components/Drawer/Drawer';
 import { MessageComponent } from '../components/MessageComponent';
 import { NewMessageComponent } from '../components/NewMessageComponent';
+import { onValue, ref } from 'firebase/database';
 
 //interface para la información del usuario autenticado
 interface User {
@@ -15,7 +16,7 @@ interface User {
 }
 
 //interface para los datos de los mensajes
-interface Message {
+export interface Message {
     id: string;
     to: string;
     subject: string;
@@ -36,9 +37,7 @@ export const HomeScreen = () => {
     const [userAuth, setUserAuth] = useState<firebase.User | null>(null);
 
     //hook useState para le estado de los mensajes
-    const [messages, setMessages] = useState<Message[]>([
-        { id: "1", to: "Ariel Ron", subject: "Reunión cursos", message: "Planificación cursos" }
-    ]);
+    const [messages, setMessages] = useState<Message[]>([]);
 
     //hook useState para el estado del modal Message
     const [showModalMessage, setShowModalMessage] = useState<boolean>(false);
@@ -47,6 +46,9 @@ export const HomeScreen = () => {
     useEffect(() => {
         setUserAuth(auth.currentUser); //usuario autenticado
         setUser({ name: userAuth?.displayName ?? "" })
+
+        //llamar a la función para obtener los mensajes
+        getAllMessages();
     }, [])
 
     //método para la captura de datos por teclado - antualizar el estado del usuario
@@ -60,7 +62,24 @@ export const HomeScreen = () => {
         setShowModal(false);
     }
 
-    //Función 
+    //Función para acceder a la lista de mensajes
+    const getAllMessages = () => {
+        //Colocar la referencia a la BDD
+        const dbRef = ref(dbRealtime, "messages");
+        onValue(dbRef, (snapshot) => { //snapshot captura los datos
+            const data = snapshot.val(); //.val() obtiene los valores en un formato esperado
+            const getKeys = Object.keys(data); //obtener las llaves de cada registro
+            //Crear un arreglo para almacenar los mensajes
+            const listMessages: Message[] = [];
+            //Recorrer cada key de cada mensaje
+            getKeys.forEach((key) => {
+                const value = { ...data[key], id: key }
+                listMessages.push(value);
+            })
+            //actualizar el estado del arreglo de mensajes
+            setMessages(listMessages);
+        })
+    }
 
     return (
         <>
@@ -82,7 +101,7 @@ export const HomeScreen = () => {
                 <View>
                     <FlatList
                         data={messages}
-                        renderItem={({ item }) => <MessageComponent />}
+                        renderItem={({ item }) => <MessageComponent message={item}/>}
                         keyExtractor={item => item.id}
                     />
                 </View>
