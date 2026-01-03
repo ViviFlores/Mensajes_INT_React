@@ -39,20 +39,11 @@ export const StackNavigator = () => {
                     </View>
                 )
                     : (
-                        <Stack.Navigator>
-                            {
-                                !isAuth ?
-                                    <>
-                                        <Stack.Screen name='Login' options={{ headerShown: false }} component={LoginScreen} />
-                                        <Stack.Screen name='Register' options={{ headerShown: false }} component={RegisterScreen} />
-                                    </>
-                                    :
-                                    <>
-                                        <Stack.Screen name='Home' options={{ headerShown: false }} component={HomeScreen} />
-                                        <Stack.Screen name='Detail' options={{ title: "Detalle Mensaje" }} component={DetailMessageScreen} />
-                                    </>
-                            }
-
+                        <Stack.Navigator initialRouteName={isAuth ? 'Home' : 'Login'}>
+                            <Stack.Screen name='Login' options={{ headerShown: false }} component={LoginScreen} />
+                            <Stack.Screen name='Register' options={{ headerShown: false }} component={RegisterScreen} />
+                            <Stack.Screen name='Home' options={{ headerShown: false }} component={HomeScreen} />
+                            <Stack.Screen name='Detail' options={{ title: "Detalle Mensaje" }} component={DetailMessageScreen} />
                         </Stack.Navigator>
                     )
             }

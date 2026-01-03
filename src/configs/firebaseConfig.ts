@@ -3,6 +3,7 @@ import {initializeAuth, getReactNativePersistence } from 'firebase/auth';
 import ReactNativeAsyncStorage from '@react-native-async-storage/async-storage';
 import { initializeApp } from 'firebase/app';
 import { getDatabase } from "firebase/database";
+import { getStorage } from 'firebase/storage';  
 
 const firebaseConfig = {
   apiKey: "AIzaSyDHBDdb0_50rV6aVKP2bPwZDn5FXaM3KRM",
@@ -23,3 +24,6 @@ export const auth = initializeAuth(firebase, {
 
 //conexión a la base de datos en tiempo real
 export const dbRealtime = getDatabase(firebase);
+
+//conexión a Firebase Storage
+export const storage = getStorage(firebase);

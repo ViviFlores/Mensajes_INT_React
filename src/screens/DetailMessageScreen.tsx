@@ -4,7 +4,7 @@ import { Button, Divider, Text, TextInput } from 'react-native-paper'
 import { styles } from '../theme/appStyles'
 import { useNavigation, useRoute } from '@react-navigation/native'
 import { Message } from './HomeScreen'
-import { ref, update } from 'firebase/database'
+import { ref, remove, update } from 'firebase/database'
 import { dbRealtime } from '../configs/firebaseConfig'
 
 export const DetailMessageScreen = () => {
@@ -46,6 +46,14 @@ export const DetailMessageScreen = () => {
         //console.log(formEdit);
     }
 
+    //Función para eliminar el mensaje
+    const handleDeleteMessage = async() => {
+        //Colocar la referencia de la BDD
+        const dbRef = ref(dbRealtime, "messages/" + formEdit.id)
+        await remove(dbRef);
+        navigation.goBack();
+    }
+
 
     return (
         <View style={styles.containerDetail}>
@@ -72,7 +80,7 @@ export const DetailMessageScreen = () => {
             </Button>
             <Button mode='contained'
                 icon="email-remove"
-                onPress={() => { }}>
+                onPress={handleDeleteMessage}>
                 Eliminar
             </Button>
         </View>

@@ -77,5 +77,17 @@ export const styles = StyleSheet.create({
         fontWeight: 'bold',
         fontSize: 18
 
+    },
+    iconSingOut: {
+        marginTop: 25,
+        alignItems: 'center'
+    },
+    containerImage: {
+        alignItems: 'center',
+        marginVertical: 15
+    },
+    containerIcons:{
+        flexDirection: 'row',
+        marginTop: 10
     }
 })

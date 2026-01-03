@@ -62,6 +62,7 @@ export const LoginScreen = () => {
                 formLogin.password
             );
             //console.log(response);
+            navigation.dispatch(CommonActions.navigate({ name: 'Home' }));
         } catch (error) {
             console.log(error);
             setShowMessage({
